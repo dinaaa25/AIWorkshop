@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GUARANTEE, OFFER } from '#shared/utils/servicios'
+import { OFFER, PLANS } from '#shared/utils/servicios'
 
 const featured = computed(() => nextSession())
 const featuredCourse = computed(() => (featured.value ? COURSES[featured.value.course] : undefined))
@@ -14,8 +14,8 @@ useSeoMeta({
 
 const ladder = [
   { step: 'Gratis', title: 'Capacitación en línea', text: 'Una hora para aprender la herramienta con ejemplos reales. Usted decide qué aplicar.' },
-  { step: `${OFFER.diagnosticoDias} días`, title: 'Diagnóstico de un proceso', text: `Mapeamos el proceso que más horas le cuesta y le decimos cuánto puede ahorrar. ${OFFER.precioDiagnostico}, con garantía.` },
-  { step: '3–8 semanas', title: 'Implementación', text: 'Lo dejamos funcionando con sus documentos reales y su equipo capacitado.' },
+  { step: `Desde ${PLANS.automatizacion.price}/mes`, title: 'Plan mensual de automatización', text: 'Un proceso nuevo cada mes, operado y mantenido por nosotros. Su equipo invierte de 1 a 4 horas por proceso.' },
+  { step: `${OFFER.semanasPorProceso} semanas`, title: 'Proceso en producción', text: 'Lo dejamos funcionando con sus documentos reales y su equipo capacitado.' },
 ]
 </script>
 
@@ -110,10 +110,10 @@ const ladder = [
           </li>
         </ol>
         <p v-reveal class="mt-8 max-w-3xl rounded-2xl bg-neutral-800 p-5 text-sm leading-relaxed text-neutral-300">
-          <strong class="text-white">{{ GUARANTEE.title }}.</strong> {{ GUARANTEE.text }}
+          <strong class="text-white">Con garantía.</strong> Si a los {{ OFFER.diasSalida }} días no ve las horas acordadas, cancela sin penalidad.
         </p>
-        <NuxtLink v-reveal to="/" class="mt-8 inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-dark">
-          Ver servicios y diagnóstico
+        <NuxtLink v-reveal to="/#planes" class="mt-8 inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-dark">
+          Ver servicios y planes
         </NuxtLink>
       </div>
     </section>

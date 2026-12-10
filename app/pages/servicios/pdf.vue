@@ -2,13 +2,13 @@
 // Print-only one-pager. Export with: pnpm pdf:servicios (needs `pnpm dev` running).
 import {
   BRAND,
+  CERTEZA,
   CTA,
   DATA_SECTION,
   EXAMPLES,
-  GUARANTEE,
   HERO,
-  OFFER,
-  SERVICES,
+  PLANS,
+  ROI_TABLE,
   STEPS,
   TOOLS,
 } from '#shared/utils/servicios'
@@ -20,8 +20,7 @@ useHead({
   style: [{ innerHTML: '@page { size: A4; margin: 0 } html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact }' }],
 })
 
-const featured = SERVICES[0]!
-const rest = SERVICES.slice(1)
+const plans = [PLANS.automatizacion, PLANS.dashboards]
 </script>
 
 <template>
@@ -47,47 +46,57 @@ const rest = SERVICES.slice(1)
         </div>
       </div>
 
-      <h2 class="mt-[5mm] text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">Servicios</h2>
+      <h2 class="mt-[5mm] text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">Planes mensuales</h2>
 
-      <article class="mt-3 rounded-2xl bg-neutral-900 p-5 text-white">
-        <div class="flex items-start justify-between gap-6">
-          <div>
-            <span class="rounded-full bg-primary/25 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary-soft">{{ featured.tag }}</span>
-            <h3 class="mt-2 text-[18px] font-semibold">{{ featured.name }}</h3>
-            <p class="mt-1 text-[11.5px] leading-snug text-neutral-300">{{ featured.promise }}</p>
-          </div>
-          <div class="shrink-0 text-right">
-            <p class="text-[8.5px] font-medium uppercase tracking-[0.14em] text-neutral-400">Inversión</p>
-            <p class="text-[24px] font-semibold leading-tight">{{ OFFER.precioDiagnostico }}</p>
-            <p class="text-[9px] text-neutral-400">precio fijo</p>
-          </div>
-        </div>
-        <ul class="mt-3 grid grid-cols-2 gap-x-5 gap-y-1">
-          <li v-for="d in featured.deliverables" :key="d" class="flex gap-2 text-[10.5px] leading-snug text-neutral-300">
-            <span class="text-primary">✓</span>{{ d }}
-          </li>
-        </ul>
-        <p class="mt-3 border-t border-neutral-700 pt-2.5 text-[10px] text-neutral-400">
-          Su tiempo: {{ OFFER.tiempoEquipo }} con su equipo y {{ OFFER.tiempoGerencia }} con la gerencia.
-        </p>
-      </article>
-
-      <div class="mt-3 rounded-xl bg-primary-soft px-5 py-3.5">
-        <h2 class="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-dark">{{ GUARANTEE.title }}</h2>
-        <p class="mt-1 text-[11px] leading-snug text-primary-ink">{{ GUARANTEE.text }}</p>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <article v-for="plan in plans" :key="plan.name" class="flex flex-col rounded-2xl bg-neutral-900 p-5 text-white">
+          <span class="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-primary-soft">{{ plan.tag }}</span>
+          <h3 class="mt-1 text-[16px] font-semibold leading-tight">{{ plan.name }}</h3>
+          <p class="mt-2 text-[26px] font-semibold leading-none text-amber-300">{{ plan.price }}</p>
+          <p class="mt-1 text-[9.5px] text-neutral-400">{{ plan.priceNote }}</p>
+          <ul class="mt-3 grid gap-1.5 border-t border-neutral-700 pt-2.5">
+            <li v-for="item in plan.items" :key="item.title" class="text-[10px] leading-snug text-neutral-300">
+              <strong class="font-semibold text-white">{{ item.title }}.</strong> {{ item.text }}
+            </li>
+          </ul>
+          <ul class="mt-auto grid gap-0.5 pt-2.5 text-[9px] leading-snug text-neutral-400">
+            <li v-for="n in plan.notes" :key="n">{{ n }}</li>
+          </ul>
+        </article>
       </div>
+      <p class="mt-2 rounded-xl border border-neutral-200 px-4 py-2 text-[11px] text-neutral-700">
+        <strong class="font-semibold text-neutral-900">{{ PLANS.ambos.name }}: {{ PLANS.ambos.price }}</strong> {{ PLANS.ambos.priceNote }}.
+      </p>
 
-      <h2 class="mt-[4mm] text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">Después del diagnóstico, según lo que necesite</h2>
-      <ol class="mt-2 divide-y divide-neutral-200 border-y border-neutral-200">
-        <li v-for="(svc, i) in rest" :key="svc.name" class="grid grid-cols-[8mm_62mm_1fr] items-baseline gap-x-4 py-2">
-          <span class="text-[11px] font-semibold tabular-nums text-neutral-300">0{{ i + 1 }}</span>
-          <div>
-            <span class="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-neutral-400">{{ svc.tag }}</span>
-            <h3 class="text-[13px] font-semibold leading-tight">{{ svc.name }}</h3>
-          </div>
-          <p class="text-[10.5px] leading-snug text-neutral-600">{{ svc.promise }}</p>
-        </li>
-      </ol>
+      <h2 class="mt-[4mm] text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">El retorno sobre la inversión</h2>
+      <table class="mt-2 w-full text-left text-[10px]">
+        <thead class="bg-neutral-900 text-[9px] uppercase tracking-wide text-neutral-300">
+          <tr>
+            <th class="px-2.5 py-1.5 font-medium">Plan</th>
+            <th class="px-2.5 py-1.5 font-medium">De dónde sale el ahorro</th>
+            <th class="px-2.5 py-1.5 font-medium">Ahorro</th>
+            <th class="px-2.5 py-1.5 font-medium">Inversión</th>
+            <th class="px-2.5 py-1.5 font-medium">Retorno</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-neutral-200 border-b border-neutral-200">
+          <tr v-for="row in ROI_TABLE.rows" :key="row.plan">
+            <td class="px-2.5 py-1.5 font-semibold">{{ row.plan }}</td>
+            <td class="px-2.5 py-1.5 leading-snug text-neutral-600">{{ row.source }}</td>
+            <td class="px-2.5 py-1.5 font-semibold tabular-nums">{{ row.ahorro }}</td>
+            <td class="px-2.5 py-1.5 tabular-nums">{{ row.inversion }}</td>
+            <td class="bg-amber-200 px-2.5 py-1.5 font-semibold tabular-nums">{{ row.retorno }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="mt-1 text-[8.5px] leading-snug text-neutral-400">{{ ROI_TABLE.footnote }}</p>
+
+      <div class="mt-[4mm] grid grid-cols-4 gap-3">
+        <div v-for="c in CERTEZA" :key="c.label" class="border-l-2 border-primary pl-2.5">
+          <p class="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-primary-dark">{{ c.label }}</p>
+          <p class="mt-0.5 text-[10px] leading-snug text-neutral-700">{{ c.text }}</p>
+        </div>
+      </div>
 
       <footer class="mt-auto flex items-center justify-between border-t border-neutral-200 pt-3 text-[9.5px] text-neutral-400">
         <span class="inline-flex items-center gap-1.5"><img src="/bcai-mark.svg" alt="" class="h-3.5 w-3.5" width="14" height="14">Business Context AI · {{ BRAND.site }}</span>
@@ -148,7 +157,7 @@ const rest = SERVICES.slice(1)
           <h2 class="text-[18px] font-semibold leading-tight">{{ CTA.title }}</h2>
         </div>
         <p class="mt-2 text-[11.5px] leading-relaxed text-neutral-300">
-          {{ CTA.text }} El diagnóstico toma {{ OFFER.diagnosticoDias }} días hábiles y su equipo solo necesita {{ OFFER.tiempoEquipo }}, más {{ OFFER.tiempoGerencia }} con la gerencia.
+          {{ CTA.text }} Calcule el ahorro de su proceso en {{ BRAND.site }}/calculadora.
         </p>
         <div class="mt-3 grid grid-cols-2 gap-4 border-t border-neutral-700 pt-3 text-[11.5px]">
           <div>

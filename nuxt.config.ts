@@ -55,7 +55,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Automatizamos con IA los procesos repetitivos de su empresa en Guatemala: diagnóstico en 10 días con garantía, implementación, datos unificados y capacitaciones gratuitas de Claude y agentes.',
+            'Automatizamos con IA los procesos repetitivos de su empresa en Guatemala: un proceso nuevo en producción cada mes desde $2,750, dashboards siempre al día, salida sin penalidad a 90 días y capacitaciones gratuitas de Claude y agentes.',
         },
         { name: 'theme-color', content: '#0a0a0a' },
         { property: 'og:site_name', content: 'Business Context AI' },

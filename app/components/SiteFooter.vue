@@ -14,6 +14,7 @@ defineProps<{ note?: string }>()
         </NuxtLink>
         <nav class="flex flex-wrap gap-x-5 gap-y-2">
           <NuxtLink to="/#servicios" class="hover:text-neutral-900">Servicios</NuxtLink>
+          <NuxtLink to="/calculadora" class="hover:text-neutral-900">Calculadora de ahorro</NuxtLink>
           <NuxtLink to="/cursos" class="hover:text-neutral-900">Cursos gratis</NuxtLink>
           <NuxtLink to="/taller" class="hover:text-neutral-900">Taller Ejecutivo</NuxtLink>
           <a :href="`mailto:${BRAND.email}`" class="hover:text-neutral-900">{{ BRAND.email }}</a>

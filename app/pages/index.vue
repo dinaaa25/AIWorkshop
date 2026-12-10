@@ -2,16 +2,19 @@
 import {
   BEFORE_AFTER,
   BRAND,
+  CERTEZA,
   CTA,
   DATA_SECTION,
   EXAMPLES,
   FAQ,
-  GUARANTEE,
   HERO,
   OFFER,
+  PLANS,
   PROOF,
-  SERVICES,
+  ROI_TABLE,
+  SECURITY,
   STEPS,
+  SUPPORT,
   TOOLS,
   TRAINING,
 } from '#shared/utils/servicios'
@@ -31,8 +34,7 @@ const kpis = [
 ]
 const bars = [42, 58, 51, 67, 73, 64, 82, 88]
 
-const diagnostico = SERVICES[0]!
-const nextServices = SERVICES.slice(1)
+const plans = [PLANS.automatizacion, PLANS.dashboards]
 
 const upcoming = computed(() => nextSession())
 const freeCtaTo = computed(() => (upcoming.value ? `/cursos/${upcoming.value.course}` : '/cursos'))
@@ -76,25 +78,26 @@ const showProof = computed(() => proofStats.value.length > 0 || PROOF.testimonio
             {{ HERO.freeCta }} <span aria-hidden="true">→</span>
           </NuxtLink>
         </div>
-        <p v-reveal="270" class="mt-4 text-xs text-neutral-500">
+        <p v-reveal="270" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-neutral-500">
+          <NuxtLink to="/calculadora" class="font-medium text-neutral-800 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900">Calcule cuánto puede ahorrar →</NuxtLink>
           <a :href="BRAND.pdfPath" download class="underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900">Descargar resumen en PDF</a>
         </p>
         <dl v-reveal="300" class="mt-10 grid max-w-3xl grid-cols-2 gap-4 border-t border-neutral-200 pt-6 sm:grid-cols-4">
           <div>
-            <dt class="text-[11px] font-medium uppercase tracking-wide text-neutral-400">Diagnóstico</dt>
-            <dd class="mt-1 text-sm font-medium text-neutral-800">{{ OFFER.diagnosticoDias }} días hábiles</dd>
+            <dt class="text-[11px] font-medium uppercase tracking-wide text-neutral-400">En producción</dt>
+            <dd class="mt-1 text-sm font-medium text-neutral-800">{{ OFFER.semanasPorProceso }} semanas por proceso</dd>
           </div>
           <div>
             <dt class="text-[11px] font-medium uppercase tracking-wide text-neutral-400">Su esfuerzo</dt>
-            <dd class="mt-1 text-sm font-medium text-neutral-800">{{ OFFER.tiempoEquipo }} con su equipo</dd>
+            <dd class="mt-1 text-sm font-medium text-neutral-800">{{ OFFER.esfuerzoEquipo }}</dd>
           </div>
           <div>
-            <dt class="text-[11px] font-medium uppercase tracking-wide text-neutral-400">Inversión</dt>
-            <dd class="mt-1 text-sm font-medium text-neutral-800">{{ OFFER.precioDiagnostico }}</dd>
+            <dt class="text-[11px] font-medium uppercase tracking-wide text-neutral-400">Desde</dt>
+            <dd class="mt-1 text-sm font-medium text-neutral-800">{{ OFFER.desde }} al mes</dd>
           </div>
           <div>
             <dt class="text-[11px] font-medium uppercase tracking-wide text-neutral-400">Garantía</dt>
-            <dd class="mt-1 text-sm font-medium text-neutral-800">Sin ahorro, no paga</dd>
+            <dd class="mt-1 text-sm font-medium text-neutral-800">Salida sin penalidad a {{ OFFER.diasSalida }} días</dd>
           </div>
         </dl>
       </div>
@@ -161,7 +164,7 @@ const showProof = computed(() => proofStats.value.length > 0 || PROOF.testimonio
         <div>
           <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">Cómo funciona</span>
           <h2 id="como-heading" class="mt-3 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
-            Usted trae el proceso. Nosotros hacemos el resto.
+            Usted elige el plan. Nosotros hacemos el resto.
           </h2>
         </div>
         <p class="text-sm leading-relaxed text-neutral-600 sm:text-base lg:pt-2">
@@ -316,75 +319,106 @@ const showProof = computed(() => proofStats.value.length > 0 || PROOF.testimonio
       </div>
     </section>
 
-    <!-- Services -->
+    <!-- Services: monthly plans -->
     <section id="servicios" aria-labelledby="servicios-heading" class="bg-neutral-900 text-neutral-50">
-      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div id="planes" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div v-reveal class="max-w-2xl">
-          <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">Servicios</span>
+          <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">Planes mensuales</span>
           <h2 id="servicios-heading" class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Empiece con un proceso. Crezca cuando vea el resultado.
+            Resultados claros, más rápido, con menos esfuerzo y con garantía.
           </h2>
         </div>
-        <!-- Step 1: the diagnostic -->
-        <h3 v-reveal class="mt-10 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">Paso 1 · Primero entendemos su proceso</h3>
-        <article v-reveal class="mt-4 grid gap-8 rounded-2xl bg-white p-6 text-neutral-900 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-          <div>
-            <span class="rounded-full bg-primary-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-dark">{{ diagnostico.tag }}</span>
-            <h4 class="mt-4 text-2xl font-semibold">{{ diagnostico.name }}</h4>
-            <p class="mt-2 text-sm leading-relaxed text-neutral-700 sm:text-base">{{ diagnostico.promise }}</p>
-            <ul class="mt-5 grid gap-2 border-t border-neutral-200 pt-4">
-              <li v-for="d in diagnostico.deliverables" :key="d" class="flex gap-2.5 text-sm leading-relaxed text-neutral-700">
-                <span aria-hidden="true" class="text-primary">✓</span>
-                {{ d }}
-              </li>
-            </ul>
-          </div>
-          <div class="flex flex-col justify-between gap-4">
-            <div>
-              <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-400">Inversión</p>
-              <p class="mt-1 text-4xl font-semibold tracking-tight text-neutral-900">{{ OFFER.precioDiagnostico }}</p>
-              <p class="mt-1 text-sm text-neutral-500">Precio fijo. Se descuenta completo si implementa con nosotros.</p>
-              <p class="mt-3 text-sm text-neutral-600">Su tiempo: {{ OFFER.tiempoEquipo }} con su equipo y {{ OFFER.tiempoGerencia }} con la gerencia.</p>
-            </div>
-            <div class="rounded-xl bg-primary-soft p-5">
-              <p class="text-xs font-semibold uppercase tracking-wide text-primary-dark">{{ GUARANTEE.title }}</p>
-              <p class="mt-1.5 text-sm leading-relaxed text-primary-ink">{{ GUARANTEE.text }}</p>
-            </div>
-            <p v-if="OFFER.cuposPorMes" class="text-xs text-neutral-500">
-              Tomamos {{ OFFER.cuposPorMes }} diagnósticos por mes para atender cada uno a fondo.
-            </p>
-            <a href="#contacto" class="inline-flex w-full items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark">
-              {{ HERO.cta }}
-            </a>
-          </div>
-        </article>
 
-        <!-- Step 2: what follows, as a vertical list -->
-        <h3 v-reveal class="mt-14 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">Paso 2 · Después del diagnóstico, según lo que necesite</h3>
-        <ol class="mt-4 divide-y divide-neutral-700 border-y border-neutral-700">
-          <li
-            v-for="(svc, i) in nextServices"
-            :key="svc.name"
-            v-reveal
-            class="grid gap-3 py-7 sm:grid-cols-[3rem_1fr] lg:grid-cols-[3rem_0.9fr_1.1fr] lg:gap-x-10"
-          >
-            <span class="text-sm font-semibold tabular-nums text-neutral-500">0{{ i + 1 }}</span>
-            <div>
-              <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-400">{{ svc.tag }}</span>
-              <h4 class="mt-1 text-xl font-semibold text-white">{{ svc.name }}</h4>
-              <p class="mt-2 text-sm leading-relaxed text-neutral-300">{{ svc.promise }}</p>
-            </div>
-            <ul class="grid content-start gap-1.5 sm:col-start-2 lg:col-start-3">
-              <li v-for="d in svc.deliverables" :key="d" class="flex gap-2.5 text-sm leading-relaxed text-neutral-400">
-                <span aria-hidden="true" class="text-neutral-500">✓</span>
-                {{ d }}
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          <article v-for="(plan, i) in plans" :key="plan.name" v-reveal="i * 100" class="flex flex-col rounded-2xl bg-white p-6 text-neutral-900 sm:p-8">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-dark">{{ plan.tag }}</span>
+            <h3 class="mt-2 text-2xl font-semibold">{{ plan.name }}</h3>
+            <p class="mt-4 text-4xl font-semibold tracking-tight text-neutral-900">{{ plan.price }}</p>
+            <p class="text-sm text-neutral-500">{{ plan.priceNote }}</p>
+            <ul class="mt-6 grid gap-4 border-t border-neutral-200 pt-5">
+              <li v-for="item in plan.items" :key="item.title" class="border-l-2 border-primary pl-4">
+                <h4 class="text-sm font-semibold text-neutral-900">{{ item.title }}</h4>
+                <p class="mt-0.5 text-sm leading-relaxed text-neutral-600">{{ item.text }}</p>
               </li>
             </ul>
-          </li>
-        </ol>
-        <p v-reveal class="mt-8 max-w-3xl text-sm leading-relaxed text-neutral-400">
-          {{ GUARANTEE.implementation }}
-        </p>
+            <ul class="mt-auto grid gap-1.5 pt-6 text-xs leading-relaxed text-neutral-500">
+              <li v-for="n in plan.notes" :key="n">{{ n }}</li>
+            </ul>
+          </article>
+        </div>
+
+        <div v-reveal class="mt-6 flex flex-col gap-2 rounded-2xl border border-neutral-700 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-base font-semibold text-white">{{ PLANS.ambos.name }}</p>
+          <p class="text-sm text-neutral-300"><strong class="text-2xl font-semibold text-amber-300">{{ PLANS.ambos.price }}</strong> {{ PLANS.ambos.priceNote }}</p>
+        </div>
+
+        <!-- Return on investment -->
+        <h3 v-reveal class="mt-16 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">El retorno sobre la inversión</h3>
+        <div v-reveal class="mt-4 overflow-x-auto rounded-2xl border border-neutral-700">
+          <table class="w-full min-w-[640px] text-left text-sm">
+            <thead class="bg-neutral-800 text-xs uppercase tracking-wide text-neutral-400">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-medium">Plan</th>
+                <th scope="col" class="px-4 py-3 font-medium">De dónde sale el ahorro</th>
+                <th scope="col" class="px-4 py-3 font-medium">Ahorro</th>
+                <th scope="col" class="px-4 py-3 font-medium">Inversión</th>
+                <th scope="col" class="px-4 py-3 font-medium">Retorno</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-800">
+              <tr v-for="row in ROI_TABLE.rows" :key="row.plan">
+                <th scope="row" class="px-4 py-4 font-semibold text-white">{{ row.plan }}</th>
+                <td class="px-4 py-4 text-neutral-300">{{ row.source }}</td>
+                <td class="px-4 py-4 font-semibold tabular-nums text-white">{{ row.ahorro }}</td>
+                <td class="px-4 py-4 tabular-nums text-neutral-300">{{ row.inversion }}</td>
+                <td class="px-4 py-4 font-semibold tabular-nums text-amber-300">{{ row.retorno }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p v-reveal class="mt-3 text-xs leading-relaxed text-neutral-500">{{ ROI_TABLE.footnote }}</p>
+        <NuxtLink v-reveal to="/calculadora" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-neutral-600 underline-offset-4 hover:decoration-white">
+          Calcule el ahorro de su propio proceso <span aria-hidden="true">→</span>
+        </NuxtLink>
+
+        <!-- Offer guarantees -->
+        <div class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div v-for="(c, i) in CERTEZA" :key="c.label" v-reveal="i * 80" class="border-l-2 border-primary pl-4">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">{{ c.label }}</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-neutral-200">{{ c.text }}</p>
+          </div>
+        </div>
+
+        <!-- Support -->
+        <h3 v-reveal class="mt-16 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">Soporte incluido</h3>
+        <div v-reveal class="mt-4 overflow-x-auto rounded-2xl border border-neutral-700">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <thead class="bg-neutral-800 text-xs uppercase tracking-wide text-neutral-400">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-medium">Cuándo</th>
+                <th scope="col" class="px-4 py-3 font-medium">Canales</th>
+                <th scope="col" class="px-4 py-3 font-medium">Respuesta</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-800">
+              <tr v-for="row in SUPPORT.rows" :key="row.when">
+                <th scope="row" class="px-4 py-4 font-semibold text-white">{{ row.when }}</th>
+                <td class="px-4 py-4 text-neutral-300">{{ row.channels }}</td>
+                <td class="px-4 py-4 font-semibold text-amber-300">{{ row.response }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p v-reveal class="mt-3 text-xs leading-relaxed text-neutral-500">{{ SUPPORT.footnote }}</p>
+
+        <!-- Security -->
+        <h3 v-reveal class="mt-16 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">Seguridad y propiedad · Sus datos y su código son suyos</h3>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div v-for="(sec, i) in SECURITY" :key="sec.title" v-reveal="(i % 2) * 100" class="rounded-2xl bg-neutral-800 p-5">
+            <h4 class="text-base font-semibold text-white">{{ sec.title }}</h4>
+            <p class="mt-1 text-sm leading-relaxed text-neutral-400">{{ sec.text }}</p>
+          </div>
+        </div>
       </div>
     </section>
 

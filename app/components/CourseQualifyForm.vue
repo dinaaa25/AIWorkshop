@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Optional follow-up after a course signup: turns an attendee into a qualified diagnostic lead. */
+/** Optional follow-up after a course signup: turns an attendee into a qualified services lead. */
 const props = defineProps<{ sessionId: string, email?: string }>()
 
 const name = ref('')

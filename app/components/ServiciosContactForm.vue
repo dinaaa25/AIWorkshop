@@ -97,7 +97,7 @@ async function submit() {
         :disabled="status === 'loading'"
         class="mt-1 inline-flex w-full items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark disabled:cursor-wait disabled:opacity-60"
       >
-        {{ status === 'loading' ? 'Enviando…' : 'Solicitar mi diagnóstico' }}
+        {{ status === 'loading' ? 'Enviando…' : 'Agendar una llamada' }}
       </button>
     </form>
 

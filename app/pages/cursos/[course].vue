@@ -173,15 +173,15 @@ const delay = (index: number) => ({ transitionDelay: `${index * 60}ms` })
           <h2 class="mt-2 text-2xl font-semibold tracking-tight text-neutral-900">¿Quiere que lo implementemos por usted?</h2>
           <p class="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
             La capacitación le enseña a usar la herramienta. Si además quiere automatizar un proceso completo de su empresa,
-            lo mapeamos en 10 días hábiles y le decimos cuántas horas puede recuperar. Si no encontramos al menos 20 horas al mes, no paga.
+            lo ponemos en producción en 2 semanas con un plan mensual desde $2,750. Si a los 90 días no ve las horas acordadas, cancela sin penalidad.
           </p>
         </div>
         <div class="flex flex-col gap-3">
           <a href="#inscripcion" :class="[theme.solid, theme.solidHover]" class="inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold text-white transition">
             {{ session ? 'Primero, inscribirme gratis' : 'Avíseme de la próxima fecha' }}
           </a>
-          <NuxtLink to="/" class="inline-flex items-center justify-center rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold text-neutral-900 transition hover:border-neutral-900">
-            Ver el diagnóstico de procesos
+          <NuxtLink to="/#planes" class="inline-flex items-center justify-center rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm font-semibold text-neutral-900 transition hover:border-neutral-900">
+            Ver planes de automatización
           </NuxtLink>
         </div>
       </div>

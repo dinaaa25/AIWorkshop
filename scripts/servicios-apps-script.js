@@ -1,4 +1,4 @@
-// Business Context AI · solicitudes de diagnóstico (home) y leads calificados de los cursos
+// Business Context AI · solicitudes de llamada (home) y leads calificados de los cursos
 // Paste into Extensions → Apps Script of the leads spreadsheet, deploy as a web app
 // (execute as: me, access: anyone) and set NUXT_SERVICIOS_APPS_SCRIPT_URL to its URL.
 

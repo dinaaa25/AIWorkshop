@@ -3,6 +3,7 @@
 const links = [
   { label: 'Servicios', to: '/#servicios', className: 'hidden sm:inline' },
   { label: 'Cursos gratis', to: '/cursos', className: 'inline' },
+  { label: 'Calculadora', to: '/calculadora', className: 'hidden sm:inline' },
   { label: 'Ejemplos', to: '/#ejemplos', className: 'hidden md:inline' },
 ]
 </script>
@@ -29,8 +30,8 @@ const links = [
         </NuxtLink>
         <slot>
           <NuxtLink to="/#contacto" class="rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-primary-dark">
-            <span class="sm:hidden">Diagnóstico</span>
-            <span class="hidden sm:inline">Solicitar diagnóstico</span>
+            <span class="sm:hidden">Llamada</span>
+            <span class="hidden sm:inline">Agendar llamada</span>
           </NuxtLink>
         </slot>
       </nav>
