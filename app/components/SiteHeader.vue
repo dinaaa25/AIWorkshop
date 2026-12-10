@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { BRAND } from '#shared/utils/servicios'
+
 /** Business Context AI header. The default slot replaces the main call to action. */
 const links = [
   { label: 'Servicios', to: '/#servicios', className: 'hidden sm:inline' },
@@ -29,10 +31,10 @@ const links = [
           {{ link.label }}
         </NuxtLink>
         <slot>
-          <NuxtLink to="/#contacto" class="rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-primary-dark">
+          <a :href="BRAND.callUrl" target="_blank" rel="noopener" class="rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-primary-dark" @click="track('call_booking_click', { source: 'header' })">
             <span class="sm:hidden">Llamada</span>
             <span class="hidden sm:inline">Agendar llamada</span>
-          </NuxtLink>
+          </a>
         </slot>
       </nav>
     </div>

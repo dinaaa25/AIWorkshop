@@ -71,7 +71,7 @@ const showProof = computed(() => proofStats.value.length > 0 || PROOF.testimonio
           {{ HERO.lead }}
         </p>
         <div v-reveal="240" class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a href="#contacto" class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-dark">
+          <a :href="BRAND.callUrl" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-dark" @click="track('call_booking_click', { source: 'hero' })">
             {{ HERO.cta }}
           </a>
           <NuxtLink :to="freeCtaTo" class="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 py-3.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-900">
@@ -478,8 +478,11 @@ const showProof = computed(() => proofStats.value.length > 0 || PROOF.testimonio
           <span class="block text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400">Siguiente paso</span>
           <h2 id="contacto-heading" class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{{ CTA.title }}</h2>
           <p class="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">{{ CTA.text }}</p>
+          <a :href="BRAND.callUrl" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-dark" @click="track('call_booking_click', { source: 'contacto' })">
+            {{ HERO.cta }}
+          </a>
           <p class="mt-6 text-sm text-neutral-400">
-            O escríbanos a
+            O déjenos sus datos y le escribimos, o escríbanos a
             <a :href="`mailto:${BRAND.email}`" class="font-medium text-white underline decoration-neutral-600 underline-offset-4 hover:decoration-white">{{ BRAND.email }}</a>
           </p>
         </div>

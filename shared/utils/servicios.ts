@@ -9,6 +9,8 @@ export const BRAND = {
   site: 'businesscontext.ai',
   pageUrl: 'https://businesscontext.ai',
   pdfPath: '/business-context-ai-servicios.pdf',
+  /** Booking page for every "Agendar una llamada" button. */
+  callUrl: 'https://cal.com/team/lexnovo/adopcion-de-ia',
 }
 
 /** Headline numbers of the offer, in USD. Single source for every page that quotes a price. */

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { HOURLY_RATES, ROI_PROCESSES, type RoiProcess } from '#shared/utils/servicios'
+import { BRAND, HOURLY_RATES, ROI_PROCESSES, type RoiProcess } from '#shared/utils/servicios'
 
 useSeoMeta({
   title: 'Calculadora de ahorro · Business Context AI',
@@ -197,9 +197,9 @@ const labelClass = 'grid gap-1.5 text-xs font-medium uppercase tracking-wide tex
             Estimado con valores típicos; ajústelos a su proceso. Cada proceso queda en producción en 2 semanas.
           </p>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <NuxtLink to="/#contacto" class="inline-flex flex-1 items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark">
+            <a :href="BRAND.callUrl" target="_blank" rel="noopener" class="inline-flex flex-1 items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark" @click="track('call_booking_click', { source: 'calculadora', process: form.id })">
               Agendar una llamada
-            </NuxtLink>
+            </a>
             <NuxtLink to="/#planes" class="inline-flex flex-1 items-center justify-center rounded-xl border border-neutral-600 px-4 py-3 text-sm font-semibold text-white transition hover:border-white">
               Ver planes
             </NuxtLink>
